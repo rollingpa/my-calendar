@@ -90,7 +90,7 @@ input,#f3{font:inherit;font-size:17px;color:var(--tx);background:var(--soft);bor
 .chs button.on{background:var(--pkl);color:var(--pkt);font-weight:500}
 .wk button{width:42px;height:42px;padding:0;border-radius:50%}
 .wk button.on{background:#8ec5f5;color:#fff}
-.cl button{width:36px;height:36px;padding:0;border-radius:50%;min-height:0}
+.cl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;justify-items:center}.cl button{width:36px;height:36px;padding:0;border-radius:50%;min-height:0}
 .cl button.on{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--tx)}
 .err{color:#d4668f;font-size:13px;min-height:18px;margin-top:6px}
 .acts{display:flex;gap:10px;margin-top:10px}
@@ -118,13 +118,13 @@ main,.sheet{zoom:var(--zm,1)}
 <label>반복</label><div class="chs" id="rp"></div>
 <div id="wkw" style="display:none"><label>반복할 요일</label><div class="chs wk" id="wk"></div></div>
 <label>색깔 분류</label><div class="chs cl" id="cl"></div>
-<div class="err" id="er"></div>
+<label style="display:flex;align-items:center;gap:8px"><input id="routine" type="checkbox" style="width:20px;min-height:20px;accent-color:var(--pk)">일상 루틴으로 등록</label><div style="font-size:12px;color:var(--sub)">오늘 일정에는 표시하고 다가오는 일정에서는 숨길 수 있어요.</div><div class="err" id="er"></div>
 <div class="acts"><button id="cn">취소</button><button class="sv" id="sv">저장하기</button></div>
 </div></div>
 <div class="mask" id="mk3"><div class="sheet"><div class="settings-head"><button id="settingsBack" hidden aria-label="설정 목록으로">‹</button><h2 id="settingsTitle">설정</h2></div><div id="settingsMenu"><button type="button" data-page="0" class="settings-row"><span>배경화면</span><span aria-hidden="true">›</span></button><button type="button" data-page="5" class="settings-row"><span>테마 색상</span><span aria-hidden="true">›</span></button><button type="button" data-page="1" class="settings-row"><span>글꼴 및 글자 크기</span><span aria-hidden="true">›</span></button><button type="button" data-page="2" class="settings-row"><span>캘린더 설정</span><span aria-hidden="true">›</span></button><button type="button" data-page="3" class="settings-row"><span>데이터 관리</span><span aria-hidden="true">›</span></button><button type="button" data-page="4" class="settings-row"><span>오픈소스 라이선스</span><span aria-hidden="true">›</span></button></div><section class="settings-panel" data-panel="0" hidden><label>배경화면 · 자동 변경은 실제 계절 기준</label><div class="chs" id="sth"></div>
 </section><section class="settings-panel" data-panel="5" hidden><label>배경과 별도로 달력 및 버튼 색상을 선택하세요.</label><div class="chs" id="spal"></div></section><section class="settings-panel" data-panel="1" hidden><label>글꼴</label><div class="chs" id="sf"></div>
 <label>글자 크기</label><div class="chs" id="sz"></div>
-</section><section class="settings-panel" data-panel="2" hidden><label>한 주 시작 요일</label><div class="chs" id="sw"></div>
+</section><section class="settings-panel" data-panel="2" hidden><label>한 주 시작 요일</label><div class="chs" id="sw"></div><label style="display:flex;align-items:center;gap:8px"><input id="hideRoutine" type="checkbox" style="width:20px;min-height:20px;accent-color:var(--pk)">다가오는 일정에서 일상 루틴 숨기기</label>
 </section><section class="settings-panel" data-panel="3" hidden><label>데이터</label><div class="chs"><button id="bk">백업 · 복원</button></div>
 </section><section class="settings-panel" data-panel="4" hidden><details><summary>오픈소스 글꼴 라이선스</summary><p>Google Fonts 제공 글꼴. 각 공식 배포처의 저작권 및 라이선스 조건을 따릅니다. 글꼴 파일 단독 판매 금지.</p><ul><li><a target="_blank" rel="noopener" href="https://fonts.google.com/specimen/Jua">주아체 (Jua)</a> · <a target="_blank" rel="noopener" href="https://github.com/google/fonts/tree/main/ofl/jua">라이선스 원문</a></li><li><a target="_blank" rel="noopener" href="https://fonts.google.com/specimen/Gaegu">개구 (Gaegu)</a> · <a target="_blank" rel="noopener" href="https://github.com/google/fonts/tree/main/ofl/gaegu">라이선스 원문</a></li><li><a target="_blank" rel="noopener" href="https://fonts.google.com/specimen/Gamja+Flower">감자꽃 (Gamja Flower)</a> · <a target="_blank" rel="noopener" href="https://github.com/google/fonts/tree/main/ofl/gamjaflower">라이선스 원문</a></li><li><a target="_blank" rel="noopener" href="https://fonts.google.com/specimen/Hi+Melody">하이멜로디 (Hi Melody)</a> · <a target="_blank" rel="noopener" href="https://github.com/google/fonts/tree/main/ofl/himelody">라이선스 원문</a></li><li><a target="_blank" rel="noopener" href="https://fonts.google.com/specimen/Gowun+Dodum">고운돋움 (Gowun Dodum)</a> · <a target="_blank" rel="noopener" href="https://github.com/google/fonts/tree/main/ofl/gowundodum">라이선스 원문</a></li><li><a target="_blank" rel="noopener" href="https://fonts.google.com/specimen/Dongle">동글 (Dongle)</a> · <a target="_blank" rel="noopener" href="https://github.com/google/fonts/tree/main/ofl/dongle">라이선스 원문</a></li><li><a target="_blank" rel="noopener" href="https://fonts.google.com/specimen/Gowun+Batang">고운바탕 (Gowun Batang)</a> · <a target="_blank" rel="noopener" href="https://github.com/google/fonts/tree/main/ofl/gowunbatang">라이선스 원문</a></li><li><a target="_blank" rel="noopener" href="https://fonts.google.com/specimen/Song+Myung">송명 (Song Myung)</a> · <a target="_blank" rel="noopener" href="https://github.com/google/fonts/tree/main/ofl/songmyung">라이선스 원문</a></li><li><a target="_blank" rel="noopener" href="https://fonts.google.com/specimen/Single+Day">싱글데이 (Single Day)</a> · <a target="_blank" rel="noopener" href="https://github.com/google/fonts/tree/main/ofl/singleday">라이선스 원문</a></li><li><a target="_blank" rel="noopener" href="https://fonts.google.com/specimen/Poor+Story">푸어스토리 (Poor Story)</a> · <a target="_blank" rel="noopener" href="https://github.com/google/fonts/tree/main/ofl/poorstory">라이선스 원문</a></li><li><a target="_blank" rel="noopener" href="https://fonts.google.com/specimen/Cute+Font">귀여운 글꼴 (Cute Font)</a> · <a target="_blank" rel="noopener" href="https://github.com/google/fonts/tree/main/ofl/cutefont">라이선스 원문</a></li><li><a target="_blank" rel="noopener" href="https://fonts.google.com/specimen/Yeon+Sung">연성 (Yeon Sung)</a> · <a target="_blank" rel="noopener" href="https://github.com/google/fonts/tree/main/ofl/yeonsung">라이선스 원문</a></li><li><a target="_blank" rel="noopener" href="https://fonts.google.com/specimen/Nanum+Pen+Script">나눔손글씨 펜 (Nanum Pen Script)</a> · <a target="_blank" rel="noopener" href="https://github.com/google/fonts/tree/main/ofl/nanumpenscript">라이선스 원문</a></li><li><a target="_blank" rel="noopener" href="https://fonts.google.com/specimen/Nanum+Brush+Script">나눔손글씨 붓 (Nanum Brush Script)</a> · <a target="_blank" rel="noopener" href="https://github.com/google/fonts/tree/main/ofl/nanumbrushscript">라이선스 원문</a></li><li><a target="_blank" rel="noopener" href="https://fonts.google.com/specimen/Noto+Sans+KR">본고딕 (Noto Sans KR)</a> · <a target="_blank" rel="noopener" href="https://github.com/google/fonts/tree/main/ofl/notosanskr">라이선스 원문</a></li><li><a target="_blank" rel="noopener" href="https://fonts.google.com/specimen/Noto+Serif+KR">본명조 (Noto Serif KR)</a> · <a target="_blank" rel="noopener" href="https://github.com/google/fonts/tree/main/ofl/notoserifkr">라이선스 원문</a></li><li><a target="_blank" rel="noopener" href="https://fonts.google.com/specimen/Nanum+Myeongjo">나눔명조 (Nanum Myeongjo)</a> · <a target="_blank" rel="noopener" href="https://github.com/google/fonts/tree/main/ofl/nanummyeongjo">라이선스 원문</a></li></ul><a href="https://openfontlicense.org/" target="_blank" rel="noopener">SIL OFL 안내</a></details></section><div class="acts"><button class="sv" id="sx">닫기</button></div>
 </div></div>
@@ -136,7 +136,7 @@ main,.sheet{zoom:var(--zm,1)}
 <div class="acts"><button id="bx">닫기</button></div>
 </div></div>
 <script>
-var SET={font:"base",size:1,wk:0,theme:"auto",palette:"auto"},K="pastel-cal-v1",T=[],C=["#f59ec0","#8ec5f5","#f5cf6b","#7fd4b0"],DN=["일","월","화","수","목","금","토"];
+var SET={font:"base",size:1,wk:0,theme:"auto",palette:"auto",hideRoutine:true},K="pastel-cal-v1",T=[],C=["#EB7EAA","#6AA1E2","#E9C444","#6CB685","#A47ED5","#EF9455"],OLD_COLOR_MAP=[0,1,2,3,4,5,3,0,5,1],DN=["일","월","화","수","목","금","토"];
 var RP=[["none","안 함"],["daily","매일"],["weekly","요일 선택"],["monthly","매달"]];
 function $(i){return document.getElementById(i)}
 function ld(){try{var r=localStorage.getItem(K);if(r)T=JSON.parse(r)||[]}catch(e){T=[]}}
@@ -159,7 +159,7 @@ var cal=$("cal"),h="",first=(new Date(vy,vm,1).getDay()-SET.wk+7)%7,n=new Date(v
 for(i=0;i<first;i++)h+="<div></div>";
 for(i=1;i<=n;i++){
 var s=ymd(new Date(vy,vm,i)),w=(first+i-1+SET.wk)%7,cs=[],ds="";
-on(s).forEach(function(t){if(cs.indexOf(t.col)<0)cs.push(t.col)});
+on(s).forEach(function(t){var ci=OLD_COLOR_MAP[t.col]||0;if(cs.indexOf(ci)<0)cs.push(ci)});
 cs.slice(0,3).forEach(function(c){ds+='<i style="background:'+C[c]+'"></i>'});
 h+='<button class="cell'+(s===sel?" sel":"")+(s===TD?" today":"")+'" data-s="'+s+'"><span class="'+(w===0?"sun":w===6?"sat":"")+'">'+i+'</span><div class="dots">'+ds+'</div></button>'}
 cal.innerHTML=h;
@@ -170,10 +170,10 @@ $("pg").textContent=dn+" / "+L.length+" 완료";
 $("pb").style.width=(L.length?dn/L.length*100:0)+"%";
 var x="";
 L.forEach(function(t){var k=t.dn&&t.dn[sel];
-x+='<div class="it'+(k?" dn":"")+'"><button class="ck" style="--task-color:'+(C[t.col]||C[0])+';border-color:'+(C[t.col]||C[0])+'" data-c="'+t.id+'">'+(k?"✓":"")+'</button><button type="button" class="nm" style="text-align:left;padding:0" data-edit="'+t.id+'" aria-label="일정 수정">'+(t.rep!=="none"?'<span class="rp">↻ </span>':"")+esc(t.title)+(t.memo?'<small style="display:block;color:var(--sub);font-size:13px;white-space:pre-wrap">'+esc(t.memo)+'</small>':"")+'</button><span class="tm">'+(t.time||"")+'</span><button class="dl" data-x="'+t.id+'" aria-label="삭제">✕</button></div>'});
+x+='<div class="it'+(k?" dn":"")+'"><button class="ck" style="--task-color:'+(C[OLD_COLOR_MAP[t.col]]||C[0])+';border-color:'+(C[OLD_COLOR_MAP[t.col]]||C[0])+'" data-c="'+t.id+'">'+(k?"✓":"")+'</button><button type="button" class="nm" style="text-align:left;padding:0" data-edit="'+t.id+'" aria-label="일정 수정">'+(t.rep!=="none"?'<span class="rp">↻ </span>':"")+esc(t.title)+(t.memo?'<small style="display:block;color:var(--sub);font-size:13px;white-space:pre-wrap">'+esc(t.memo)+'</small>':"")+'</button><span class="tm">'+(t.time||"")+'</span><button class="dl" data-x="'+t.id+'" aria-label="삭제">✕</button></div>'});
 $("tl").innerHTML=x||'<div class="emp">이 날은 일정이 없어요. 여유로운 하루!</div>';
 var u="";
-for(var shown=0,i=1;i<=3660&&shown<3;i++){var e=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i),es=ymd(e),q=on(es),r="";
+for(var shown=0,i=1;i<=3660&&shown<3;i++){var e=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i),es=ymd(e),q=on(es).filter(function(t){return !SET.hideRoutine||!t.routine}),r="";
 if(!q.length)continue;shown++;q.forEach(function(t){r+="<div><span>"+(t.rep!=="none"?'<span class="rp">↻ </span>':"")+esc(t.title)+'</span><span class="tm">'+(t.time||"")+"</span></div>"});
 u+='<div class="up"><div class="dy"><small>'+DN[e.getDay()]+"</small><b>"+e.getDate()+'</b></div><div class="ul">'+(r||'<div><span class="tm">일정 없음</span></div>')+"</div></div>"}
 $("ul").innerHTML=u||'<div class="emp">다가오는 일정이 없어요.</div>'}
@@ -193,8 +193,8 @@ function assignTime(v){var el=$("f3");Array.from(el.options).filter(function(o){
 function setTime(v){assignTime(v);$("autoTime").textContent=v?"시간 · "+v:""}
 $("f3").oninput=function(){manualTime=true;pendingTime=null;chosenTimeKey=null;$("er").textContent="";var v=normalizeManualTime(this.value);$("autoTime").textContent=v?"시간 · "+v:""};
 
-function openM(){pendingTime=null;chosenTimeKey=null;editTask=null;manualTime=false;$("memo").value="";$("taskDetails").open=false;$("autoTime").textContent="";$("editTitle").textContent="새 일정";$("sv").textContent="저장하기";F={rep:"none",days:[],col:0};$("f1").value="";$("f2").value=sel;assignTime("");$("er").textContent="";chips();$("mk").classList.add("on");$("f1").focus()}
-function openEdit(t){pendingTime=null;chosenTimeKey=null;var p=timeParts(t.title);if(p&&p.ambiguous&&t.time)chosenTimeKey=p.h+":"+p.n;editTask=t;manualTime=false;$("memo").value=t.memo||"";$("taskDetails").open=false;$("autoTime").textContent=t.time?"시간 · "+t.time:"";$("editTitle").textContent=t.rep==="none"?"일정 수정":"반복 일정 전체 수정";$("sv").textContent="변경 저장";F={rep:t.rep,days:(t.days||[]).slice(),col:t.col};$("f1").value=t.title;$("f2").value=t.date;assignTime(t.time||"");$("er").textContent="";chips();$("mk").classList.add("on")}
+function openM(){pendingTime=null;chosenTimeKey=null;editTask=null;manualTime=false;$("routine").checked=false;$("memo").value="";$("taskDetails").open=false;$("autoTime").textContent="";$("editTitle").textContent="새 일정";$("sv").textContent="저장하기";F={rep:"none",days:[],col:0};$("f1").value="";$("f2").value=sel;assignTime("");$("er").textContent="";chips();$("mk").classList.add("on");$("f1").focus()}
+function openEdit(t){pendingTime=null;chosenTimeKey=null;var p=timeParts(t.title);if(p&&p.ambiguous&&t.time)chosenTimeKey=p.h+":"+p.n;editTask=t;manualTime=false;$("routine").checked=!!t.routine;$("memo").value=t.memo||"";$("taskDetails").open=false;$("autoTime").textContent=t.time?"시간 · "+t.time:"";$("editTitle").textContent=t.rep==="none"?"일정 수정":"반복 일정 전체 수정";$("sv").textContent="변경 저장";F={rep:t.rep,days:(t.days||[]).slice(),col:OLD_COLOR_MAP[t.col]||0};$("f1").value=t.title;$("f2").value=t.date;assignTime(t.time||"");$("er").textContent="";chips();$("mk").classList.add("on")}
 function closeM(){$("mk").classList.remove("on")}
 $("ad").onclick=openM;$("cn").onclick=closeM;
 $("mk").onclick=function(e){if(e.target===$("mk"))closeM()};
@@ -207,7 +207,7 @@ var s=$("f1").value.trim();if(!s){$("er").textContent="일정 이름을 입력�
 if(pendingTime){$("er").textContent="오전 또는 오후를 선택해 주세요";return}
 var dt=$("f2").value||sel;
 var tv=normalizeManualTime($("f3").value);if(tv===null){$("er").textContent="올바른 시간을 선택해 주세요";$("f3").focus();return}
-var fields={title:s,date:dt,memo:$("memo").value.trim(),time:tv,rep:F.rep,days:F.rep==="weekly"?F.days.slice():[],col:F.col};
+var fields={title:s,date:dt,memo:$("memo").value.trim(),time:tv,rep:F.rep,days:F.rep==="weekly"?F.days.slice():[],col:F.col,routine:$("routine").checked};
 if(editTask){var oldDate=editTask.date,oldRep=editTask.rep;Object.assign(editTask,fields);if(oldRep==="none"&&F.rep==="none"&&oldDate!==dt&&editTask.dn&&editTask.dn[oldDate]){editTask.dn[dt]=true;delete editTask.dn[oldDate]}}else{T.push(Object.assign({id:Date.now(),dn:{}},fields))};
 sel=dt;var d=pd(dt);vy=d.getFullYear();vm=d.getMonth();sv();closeM();render()};
 $("cal").onclick=function(e){var b=e.target.closest("[data-s]");if(b){sel=b.getAttribute("data-s");render()}};
@@ -264,7 +264,9 @@ FT.push.apply(FT,[["dongle", "동글", "'Dongle',sans-serif"], ["batang", "고�
 var SZ=[["작게",.92],["보통",1],["크게",1.12],["아주 크게",1.25]],SK="pastel-set-v1";
 function loadSet(){try{var r=localStorage.getItem(SK);if(r){var o=JSON.parse(r);if(o&&typeof o==="object")for(var k in SET)if(o[k]!==undefined)SET[k]=o[k]}}catch(e){}}
 function saveSet(){try{localStorage.setItem(SK,JSON.stringify(SET))}catch(e){}}
+$("hideRoutine").onchange=function(){SET.hideRoutine=this.checked;saveSet();render()};
 function apply(){
+$("hideRoutine").checked=!!SET.hideRoutine;
 applyTheme();renderPal();var f=FT.filter(function(x){return x[0]===SET.font})[0]||FT[0],h="",j,k,st=document.documentElement.style;
 st.setProperty("--ff",f[2]);document.body.style.fontFamily=f[2];st.setProperty("--zm",SZ[SET.size]?SZ[SET.size][1]:1);
 for(j=0;j<7;j++){k=(j+SET.wk)%7;h+='<div class="'+(k===0?"sun":k===6?"sat":"")+'">'+DN[k]+"</div>"}$("hd").innerHTML=h;
