@@ -120,7 +120,15 @@ main>.box[data-opacity-panel]{background:color-mix(in srgb,var(--card) var(--pan
 main>.calendar-frame[data-depth="glass"]{background:color-mix(in srgb,var(--card) calc(var(--panel-opacity,100%) * .7),transparent)}
 .opacity-control{margin:18px 0 24px}.opacity-control label{display:flex;justify-content:space-between;align-items:center;font-size:15px}.opacity-control input[type=range]{width:100%;padding:0;min-height:36px;accent-color:var(--pk);background:transparent;border:0}.opacity-scale{display:flex;justify-content:space-between;font-size:12px;color:var(--sub)}
 </style>
-<style>#tl [data-edit],#cal [data-period-id]{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}</style><style>#tl .it{touch-action:none}#tl .ck,#tl .dl{touch-action:manipulation}</style></head>
+<style>#tl [data-edit],#cal [data-period-id]{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}</style><style>#tl .it{touch-action:none}#tl .ck,#tl .dl{touch-action:manipulation}</style><style id="v13-schedule-fields">
+#mk .sheet{box-sizing:border-box;max-width:min(560px,100%);min-width:0;overflow-x:hidden}
+#mk .sheet input:not([type=checkbox]):not([type=radio]):not([type=hidden]),#mk .sheet select{box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0;font:inherit;font-size:17px;color:var(--tx);background:var(--soft);border:1px solid var(--ln);border-radius:12px;padding:10px;min-height:48px}
+#mk .sheet select{display:block}
+#mk .sheet input[type=date]{display:block;-webkit-appearance:none;appearance:none}
+#mk .sheet input[type=date]::-webkit-date-and-time-value{min-width:0;text-align:center}
+#mk .sheet [hidden]{display:none!important}
+</style>
+</head>
 <body>
 <svg class="bg" id="bgs" aria-hidden="true" viewBox="0 0 380 900" preserveAspectRatio="xMidYMax slice"></svg>
 <main>
